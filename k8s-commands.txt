@@ -1,0 +1,240 @@
+KUBERNETES – CLASS NOTES
+
+==================================================
+
+INTRODUCTION TO KUBERNETES
+
+Kubernetes (K8s) is an open-source container orchestration platform.
+It is used to manage containerized applications in production environments.
+
+Main purposes of Kubernetes:
+
+Deploy applications
+
+Scale applications automatically
+
+Heal applications automatically when failures occur
+
+Manage networking and load balancing
+
+==================================================
+
+KUBERNETES ARCHITECTURE
+
+Kubernetes follows a Master–Worker architecture.
+
+A. MASTER NODE (CONTROL PLANE)
+
+API Server
+
+Central component of Kubernetes
+
+All kubectl commands go through API Server
+
+Scheduler
+
+Decides on which worker node a pod should run
+
+Controller Manager
+
+Ensures the desired state of the cluster
+
+Example: If a pod crashes, it creates a new pod
+
+etcd
+
+Key-value database
+
+Stores entire cluster state
+
+B. WORKER NODE
+
+kubelet
+
+Agent running on each worker node
+
+Communicates with the master
+
+kube-proxy
+
+Handles networking and service communication
+
+Container Runtime
+
+Runs containers
+
+Examples: Docker, containerd
+
+==================================================
+
+kubectl COMMAND-LINE TOOL
+
+kubectl is the command-line interface to interact with Kubernetes cluster.
+
+General syntax:
+kubectl <command> <resource> <options>
+
+==================================================
+
+CLUSTER COMMANDS
+
+Check cluster information:
+kubectl cluster-info
+
+List all nodes:
+kubectl get nodes
+
+View node details:
+kubectl describe node <node-name>
+
+==================================================
+
+NAMESPACE
+
+Namespace is a logical separation inside a cluster.
+It is used to isolate environments like dev, test, prod.
+
+Commands:
+
+List namespaces:
+kubectl get ns
+
+Create namespace:
+kubectl create ns dev
+
+Delete namespace:
+kubectl delete ns dev
+
+==================================================
+
+POD
+
+Pod is the smallest deployable unit in Kubernetes.
+A pod can contain one or more containers.
+
+POD COMMANDS:
+
+List pods:
+kubectl get pods
+
+List pods with detailed info:
+kubectl get pods -o wide
+
+Create pod using YAML:
+kubectl apply -f pod.yml
+
+Describe pod:
+kubectl describe pod <pod-name>
+
+View pod logs:
+kubectl logs <pod-name>
+
+Enter into pod:
+kubectl exec -it <pod-name> -- /bin/bash
+
+Delete pod:
+kubectl delete pod <pod-name>
+
+==================================================
+
+DEPLOYMENT
+
+Deployment is used to manage Pods and ReplicaSets.
+It supports scaling, rolling updates, and rollback.
+
+DEPLOYMENT COMMANDS:
+
+List deployments:
+kubectl get deploy
+
+Create deployment:
+kubectl create deployment nginx --image=nginx
+
+Scale deployment:
+kubectl scale deployment nginx --replicas=3
+
+Describe deployment:
+kubectl describe deploy nginx
+
+Update image:
+kubectl set image deploy/nginx nginx=nginx:1.25
+
+==================================================
+
+REPLICASET
+
+ReplicaSet ensures the desired number of pods are running at all times.
+Deployment internally uses ReplicaSet.
+
+Commands:
+
+List ReplicaSets:
+kubectl get rs
+
+==================================================
+
+SERVICE
+
+Service exposes pods to internal or external traffic.
+It provides a stable IP and DNS.
+
+SERVICE COMMANDS:
+
+List services:
+kubectl get svc
+
+Create NodePort service:
+kubectl expose deploy nginx --type=NodePort --port=80
+
+Describe service:
+kubectl describe svc nginx
+
+==================================================
+
+CONFIGMAP AND SECRET
+
+ConfigMap:
+
+Stores non-sensitive configuration data
+
+Secret:
+
+Stores sensitive data like passwords and tokens
+
+Commands:
+
+List ConfigMaps:
+kubectl get cm
+
+List Secrets:
+kubectl get secrets
+
+==================================================
+
+YAML IMPORTANT COMMANDS
+
+Dry run (validation only):
+kubectl apply -f pod.yml --dry-run=client
+
+Explain resource fields:
+kubectl explain pod
+
+Edit live resource:
+kubectl edit pod <pod-name>
+
+==================================================
+
+TROUBLESHOOTING
+
+List all resources:
+kubectl get all
+
+Check events:
+kubectl get events
+
+Debug pod issues:
+kubectl describe pod <pod-name>
+
+==================================================
+
+
